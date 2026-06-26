@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High Tech Gadgets and Communications</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0a0e27;color:#e0e0e0;line-height:1.6}
+.navbar{position:fixed;top:0;width:100%;background:rgba(10,14,39,0.95);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;z-index:1000;border-bottom:1px solid #2a3045}
+.logo{color:#00d4ff;font-size:1.5rem;font-weight:800;text-decoration:none}
+.logo i{color:#ffd700;margin-right:0.5rem}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:#8892b0;text-decoration:none;font-weight:500}
+.nav-links a:hover{color:#00d4ff}
+.cart-btn{background:none;border:none;color:#e0e0e0;font-size:1.3rem;cursor:pointer;position:relative}
+.cart-count{position:absolute;top:-5px;right:-5px;background:#ff1744;color:white;font-size:0.7rem;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero{margin-top:60px;padding:4rem 2rem;text-align:center;background:linear-gradient(135deg,#0a0e27,#1a1f3a)}
+.hero h1{font-size:3rem;background:linear-gradient(135deg,#e0e0e0,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem}
+.hero p{color:#8892b0;font-size:1.2rem;max-width:600px;margin:0 auto 2rem}
+.btn{padding:1rem 2rem;border-radius:12px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;margin:0.5rem;border:none;font-size:1rem}
+.btn-primary{background:linear-gradient(135deg,#00d4ff,#00a8cc);color:#0a0e27}
+.btn-secondary{background:transparent;color:#e0e0e0;border:2px solid #2a3045}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:2rem;max-width:1400px;margin:0 auto;background:#1a1f3a}
+.feature{text-align:center;padding:1rem}
+.feature i{font-size:2rem;color:#00d4ff;margin-bottom:0.5rem}
+.feature h4{font-size:1rem;margin-bottom:0.25rem}
+.feature p{color:#8892b0;font-size:0.9rem}
+.section{padding:4rem 2rem;max-width:1400px;margin:0 auto}
+.section h2{text-align:center;font-size:2.5rem;margin-bottom:2rem;background:linear-gradient(135deg,#e0e0e0,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:3rem}
+.category{background:#161b2e;border:1px solid #2a3045;border-radius:20px;padding:2rem;text-align:center;cursor:pointer;transition:all 0.3s}
+.category:hover{transform:translateY(-5px);border-color:#00d4ff}
+.category i{font-size:2.5rem;color:#00d4ff;margin-bottom:1rem}
+.category h3{margin-bottom:0.5rem}
+.category p{color:#8892b0;font-size:0.9rem}
+.products{background:#1a1f3a}
+.filter-btns{display:flex;justify-content:center;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+.filter-btn{padding:0.75rem 1.5rem;background:#161b2e;border:1px solid #2a3045;border-radius:50px;color:#8892b0;cursor:pointer}
+.filter-btn.active{background:#00d4ff;color:#0a0e27}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem}
+.product{background:#161b2e;border:1px solid #2a3045;border-radius:20px;overflow:hidden;transition:all 0.3s}
+.product:hover{transform:translateY(-5px);border-color:#00d4ff}
+.product-img{height:200px;background:linear-gradient(135deg,#1a1f3a,#0a0e27);display:flex;align-items:center;justify-content:center}
+.product-img img{max-width:80%;max-height:80%;object-fit:contain}
+.product-info{padding:1.5rem}
+.product-cat{color:#00d4ff;font-size:0.8rem;font-weight:600;text-transform:uppercase}
+.product-name{font-size:1.1rem;font-weight:600;margin:0.5rem 0}
+.price{font-size:1.3rem;color:#00d4ff;font-weight:700}
+.old-price{color:#8892b0;text-decoration:line-through;margin-left:0.5rem}
+.add-cart{width:100%;margin-top:1rem;padding:0.75rem;background:linear-gradient(135deg,#00d4ff,#00a8cc);border:none;border-radius:12px;color:#0a0e27;font-weight:600;cursor:pointer}
+.offer{background:linear-gradient(135deg,#1a1f3a,#0a0e27);padding:4rem 2rem;text-align:center}
+.offer h2{font-size:2.5rem;margin-bottom:1rem}
+.offer p{color:#8892b0;margin-bottom:2rem}
+.countdown{display:flex;justify-content:center;gap:1rem;margin-bottom:2rem}
+.count-item{background:#161b2e;border:1px solid #2a3045;border-radius:16px;padding:1rem;min-width:80px}
+.count-item .num{font-size:2rem;font-weight:800;color:#00d4ff}
+.count-item .lbl{font-size:0.8rem;color:#8892b0}
+.newsletter{background:linear-gradient(135deg,#00d4ff,#00a8cc);padding:3rem 2rem;text-align:center}
+.newsletter h2{color:#0a0e27;font-size:2rem;margin-bottom:1rem}
+.newsletter p{color:rgba(10,14,39,0.8);margin-bottom:1.5rem}
+.newsletter-form{display:flex;max-width:500px;margin:0 auto;gap:1rem}
+.newsletter-form input{flex:1;padding:1rem;border:none;border-radius:12px}
+.newsletter-form button{padding:1rem 2rem;background:#0a0e27;color:#00d4ff;border:none;border-radius:12px;font-weight:600;cursor:pointer}
+.footer{background:#0a0e27;border-top:1px solid #2a3045;padding:3rem 2rem 1rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;max-width:1400px;margin:0 auto}
+.footer-brand h3{color:#00d4ff;font-size:1.3rem;margin-bottom:1rem}
+.footer-brand p{color:#8892b0;margin-bottom:1rem}
+.social{display:flex;gap:1rem}
+.social a{width:40px;height:40px;background:#161b2e;border:1px solid #2a3045;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#8892b0;text-decoration:none}
+.footer-col h4{color:#e0e0e0;margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:0.5rem}
+.footer-col a{color:#8892b0;text-decoration:none}
+.footer-col a:hover{color:#00d4ff}
+.footer-bottom{border-top:1px solid #2a3045;padding-top:1rem;margin-top:2rem;text-align:center;color:#8892b0}
+.cart-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:2000;display:none}
+.cart-overlay.active{display:block}
+.cart-sidebar{position:fixed;top:0;right:-400px;width:400px;height:100%;background:#161b2e;border-left:1px solid #2a3045;z-index:2001;transition:right 0.3s;padding:1.5rem;display:flex;flex-direction:column}
+.cart-sidebar.active{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #2a3045}
+.close-cart{background:none;border:none;color:#e0e0e0;font-size:1.5rem;cursor:pointer}
+.cart-items{flex:1;overflow-y:auto}
+.cart-empty{text-align:center;padding:3rem;color:#8892b0}
+.cart-item{display:flex;gap:1rem;padding:1rem;background:#1a1f3a;border-radius:12px;margin-bottom:1rem}
+.cart-item img{width:60px;height:60px;object-fit:contain}
+.cart-item-details{flex:1}
+.cart-item-name{font-weight:600}
+.cart-item-price{color:#00d4ff}
+.qty-btn{width:28px;height:28px;background:#0a0e27;border:1px solid #2a3045;color:#e0e0e0;cursor:pointer;border-radius:6px}
+.remove-btn{background:none;border:none;color:#ff1744;cursor:pointer}
+.cart-footer{border-top:1px solid #2a3045;padding-top:1rem;margin-top:1rem}
+.cart-total{display:flex;justify-content:space-between;font-size:1.2rem;margin-bottom:1rem}
+.checkout-btn{width:100%;padding:1rem;background:linear-gradient(135deg,#00d4ff,#00a8cc);border:none;border-radius:12px;color:#0a0e27;font-weight:700;cursor:pointer}
+.toast{position:fixed;bottom:30px;right:30px;background:#161b2e;border:1px solid #00d4ff;border-radius:12px;padding:1rem;z-index:3000;transform:translateX(400px);transition:transform 0.3s}
+.toast.show{transform:translateX(0)}
+@media(max-width:768px){.nav-links{display:none}.categories{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr}.cart-sidebar{width:100%;right:-100%}.hero h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+<div class="nav-container">
+<a href="#" class="logo"><i class="fas fa-microchip"></i>High Tech Gadgets</a>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<button class="cart-btn" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></button>
+</div>
+</nav>
+
+<section class="hero" id="home">
+<h1>Next-Gen Tech at Your Fingertips</h1>
+<p>Discover the latest smartphones, cutting-edge electronics, and premium phone accessories.</p>
+<a href="#products" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> Shop Now</a>
+<a href="#categories" class="btn btn-secondary"><i class="fas fa-th-large"></i> Browse Categories</a>
+</section>
+
+<div class="features">
+<div class="feature"><i class="fas fa-truck"></i><h4>Free Shipping</h4><p>On orders over $50</p></div>
+<div class="feature"><i class="fas fa-shield-alt"></i><h4>2-Year Warranty</h4><p>On all electronics</p></div>
+<div class="feature"><i class="fas fa-undo"></i><h4>30-Day Returns</h4><p>Hassle-free refund</p></div>
+<div class="feature"><i class="fas fa-headset"></i><h4>24/7 Support</h4><p>Expert assistance</p></div>
+</div>
+
+<section class="section" id="categories">
+<h2>Shop by Category</h2>
+<div class="categories">
+<div class="category" onclick="filterProducts('phones')"><i class="fas fa-mobile-alt"></i><h3>Smartphones</h3><p>Latest flagship phones</p></div>
+<div class="category" onclick="filterProducts('laptops')"><i class="fas fa-laptop"></i><h3>Laptops</h3><p>Powerful computing</p></div>
+<div class="category" onclick="filterProducts('audio')"><i class="fas fa-headphones"></i><h3>Audio</h3><p>Premium sound</p></div>
+<div class="category" onclick="filterProducts('accessories')"><i class="fas fa-plug"></i><h3>Accessories</h3><p>Essential gadgets</p></div>
+</div>
+</section>
+
+<section class="section products" id="products">
+<h2>Featured Products</h2>
+<div class="filter-btns">
+<button class="filter-btn active" onclick="filterProducts('all')">All</button>
+<button class="filter-btn" onclick="filterProducts('phones')">Phones</button>
+<button class="filter-btn" onclick="filterProducts('laptops')">Laptops</button>
+<button class="filter-btn" onclick="filterProducts('audio')">Audio</button>
+<button class="filter-btn" onclick="filterProducts('accessories')">Accessories</button>
+</div>
+<div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="offer">
+<h2>Flash Sale - Up to 50% Off!</h2>
+<p>Grab premium tech at unbeatable prices before time runs out.</p>
+<div class="countdown">
+<div class="count-item"><span class="num" id="hours">23</span><span class="lbl">Hours</span></div>
+<div class="count-item"><span class="num" id="minutes">59</span><span class="lbl">Minutes</span></div>
+<div class="count-item"><span class="num" id="seconds">59</span><span class="lbl">Seconds</span></div>
+</div>
+<a href="#products" class="btn btn-primary"><i class="fas fa-fire"></i> Shop the Sale</a>
+</section>
+
+<section class="newsletter" id="contact">
+<h2>Stay Updated</h2>
+<p>Subscribe for exclusive deals and new arrivals.</p>
+<form class="newsletter-form" onsubmit="handleSubscribe(event)">
+<input type="email" placeholder="Enter your email" required>
+<button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+</form>
+</section>
+
+<footer class="footer">
+<div class="footer-grid">
+<div class="footer-brand">
+<h3><i class="fas fa-microchip"></i> High Tech Gadgets</h3>
+<p>Your trusted destination for cutting-edge technology in Plateau State, Jos, Barkin Ladi.</p>
+<div class="social">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#categories">Categories</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Customer Service</h4>
+<ul>
+<li><a href="#">Track Order</a></li>
+<li><a href="#">Returns</a></li>
+<li><a href="#">Warranty</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Contact Us</h4>
+<ul>
+<li><a href="mailto:owesecharlesjohn2001@gmail.com"><i class="fas fa-envelope"></i> owescharlesjohn2001@gmail.com</a></li>
+<li><a href="tel:07044975645"><i class="fas fa-phone"></i> 07044975645</a></li>
+<li><a href="https://wa.me/2347044975645"><i class="fab fa-whatsapp"></i> 07044975645 (WhatsApp)</a></li>
+<li><a href="#"><i class="fas fa-map-marker-alt"></i> Plateau State, Jos, Barkin Ladi</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2026 High Tech Gadgets and Communications. All rights reserved.</p>
+</div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+<div class="cart-header">
+<h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+<button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+</div>
+<div class="cart-items" id="cartItems">
+<div class="cart-empty">
+<i class="fas fa-shopping-basket" style="font-size:3rem;margin-bottom:1rem"></i>
+<h4>Your cart is empty</h4>
+<p>Add some products!</p>
+</div>
+</div>
+<div class="cart-footer">
+<div class="cart-total"><span>Total:</span><span id="cartTotal">$0.00</span></div>
+<button class="checkout-btn" onclick="checkout()"><i class="fas fa-lock"></i> Checkout</button>
+</div>
+</div>
+
+<div class="toast" id="toast"><i class="fas fa-check-circle" style="color:#00c853;margin-right:0.5rem"></i><span id="toastMsg">Added to cart!</span></div>
+
+<script>
+const products=[
+{id:1,name:"iPhone 16 Pro Max",cat:"phones",price:1199,old:1299,img:"https://images.unsplash.com/photo-1696446701796-da61225697cc?w=300&h=300&fit=crop",rate:4.9,rev:2341},
+{id:2,name:"Samsung Galaxy S25 Ultra",cat:"phones",price:1299,old:1399,img:"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=300&h=300&fit=crop",rate:4.8,rev:1856},
+{id:3,name:"MacBook Pro M4",cat:"laptops",price:2499,old:2699,img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&h=300&fit=crop",rate:4.9,rev:987},
+{id:4,name:"Sony WH-1000XM6",cat:"audio",price:399,old:449,img:"https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=300&h=300&fit=crop",rate:4.7,rev:3421},
+{id:5,name:"Dell XPS 15",cat:"laptops",price:1899,old:2099,img:"https://images.unsplash.com/photo-1593642632823-8f78536788c6?w=300&h=300&fit=crop",rate:4.6,rev:756},
+{id:6,name:"AirPods Pro 3",cat:"audio",price:249,old:299,img:"https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=300&h=300&fit=crop",rate:4.8,rev:5623},
+{id:7,name:"Anker 737 Power Bank",cat:"accessories",price:149,old:179,img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300&h=300&fit=crop",rate:4.5,rev:1234},
+{id:8,name:"Google Pixel 9 Pro",cat:"phones",price:999,old:1099,img:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=300&h=300&fit=crop",rate:4.7,rev:1567},
+{id:9,name:"Logitech MX Master 3S",cat:"accessories",price:99,old:129,img:"https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=300&h=300&fit=crop",rate:4.8,rev:8901}
+];
+let cart=[];
+function render(f='all'){const g=document.getElementById('productGrid'),p=f==='all'?products:products.filter(x=>x.cat===f);g.innerHTML=p.map(x=>`<div class="product"><div class="product-img"><img src="${x.img}" alt="${x.name}"></div><div class="product-info"><div class="product-cat">${x.cat}</div><div class="product-name">${x.name}</div><div style="color:#ffd700;margin-bottom:0.5rem">${'★'.repeat(Math.floor(x.rate))} <span style="color:#8892b0;font-size:0.8rem">(${x.rev})</span></div><div><span class="price">$${x.price}</span>${x.old?`<span class="old-price">$${x.old}</span>`:''}</div><button class="add-cart" onclick="addToCart(${x.id})"><i class="fas fa-shopping-cart"></i> Add to Cart</button></div></div>`).join('');document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));event.target.classList.add('active')}
+function filterProducts(c){render(c);document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.remove('active');if((c==='all'&&b.textContent==='All')||b.textContent.toLowerCase().includes(c))b.classList.add('active')})}
+function addToCart(id){const x=products.find(p=>p.id===id),e=cart.find(i=>i.id===id);if(e)e.qty++;else cart.push({...x,qty:1});updateCart();showToast(x.name+' added!')}
+function removeFromCart(id){cart=cart.filter(i=>i.id!==id);updateCart()}
+function updateQty(id,d){const i=cart.find(x=>x.id===id);if(i){i.qty+=d;if(i.qty<=0)removeFromCart(id);else updateCart()}}
+function updateCart(){const ci=document.getElementById('cartItems'),cc=document.getElementById('cartCount'),ct=document.getElementById('cartTotal');const t=cart.reduce((s,i)=>s+i.qty,0),tp=cart.reduce((s,i)=>s+i.price*i.qty,0);cc.textContent=t;ct.textContent='$'+tp.toFixed(2);if(!cart.length)ci.innerHTML='<div class="cart-empty"><i class="fas fa-shopping-basket" style="font-size:3rem;margin-bottom:1rem"></i><h4>Your cart is empty</h4><p>Add some products!</p></div>';else ci.innerHTML=cart.map(i=>`<div class="cart-item"><img src="${i.img}" alt="${i.name}"><div class="cart-item-details"><div class="cart-item-name">${i.name}</div><div class="cart-item-price">$${i.price}</div><div><button class="qty-btn" onclick="updateQty(${i.id},-1)">-</button> ${i.qty} <button class="qty-btn" onclick="updateQty(${i.id},1)">+</button></div></div><button class="remove-btn" onclick="removeFromCart(${i.id})"><i class="fas fa-trash"></i></button></div>`).join('')}
+function toggleCart(){document.getElementById('cartOverlay').classList.toggle('active');document.getElementById('cartSidebar').classList.toggle('active')}
+function checkout(){if(!cart.length)showToast('Cart is empty!');else showToast('Checkout coming soon!')}
+function showToast(m){const t=document.getElementById('toast'),tm=document.getElementById('toastMsg');tm.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function handleSubscribe(e){e.preventDefault();showToast('Thanks for subscribing!');e.target.reset()}
+function updateCountdown(){const n=new Date(),e=new Date(n.getFullYear(),n.getMonth(),n.getDate(),23,59,59),d=e-n;document.getElementById('hours').textContent=Math.floor(d/(1000*60*60)).toString().padStart(2,'0');document.getElementById('minutes').textContent=Math.floor((d%(1000*60*60))/(1000*60)).toString().padStart(2,'0');document.getElementById('seconds').textContent=Math.floor((d%(1000*60))/1000).toString().padStart(2,'0')}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
+render('all');updateCountdown();setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
